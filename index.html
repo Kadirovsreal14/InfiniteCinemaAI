@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="InfiniteCinemaAI — plan characters, worlds, and scenes for an evolving cinematic story.">
+  <meta name="theme-color" content="#10121c">
+  <title>InfiniteCinemaAI — Story Studio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="InfiniteCinemaAI home"><span class="brand-mark">∞</span><span>Infinite<span class="accent">Cinema</span>AI</span></a>
+    <span class="top-note">YOUR STORY. WITHOUT LIMITS.</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">AI FILMMAKING WORKSPACE</div>
+      <h1>Every life is a universe.<br><span class="gradient">Every story can go on.</span></h1>
+      <p class="intro">Build a cinematic world one scene at a time. Shape your characters, map the journey, and turn ideas into production-ready prompts.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#studio">Open story studio <span>↘</span></a>
+        <button class="button secondary" id="exampleBtn" type="button">Load example story</button>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Project features">
+      <div><strong>01</strong><span>Characters</span></div>
+      <div><strong>02</strong><span>Story worlds</span></div>
+      <div><strong>03</strong><span>Scene planner</span></div>
+      <div><strong>∞</strong><span>Possibilities</span></div>
+    </section>
+
+    <section class="studio" id="studio">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE CREATIVE WORKSPACE</div><h2>Build your film</h2></div>
+        <span class="save-state" id="saveState">Saved in this browser</span>
+      </div>
+
+      <div class="workspace">
+        <aside class="side-card">
+          <h3>Story foundation</h3>
+          <label for="filmTitle">Film / universe title</label>
+          <input id="filmTitle" placeholder="e.g. Beyond the Last Horizon">
+          <label for="logline">The big idea</label>
+          <textarea id="logline" rows="5" placeholder="A boy's life becomes the beginning of an endless journey..."></textarea>
+          <label for="genre">Genre</label>
+          <select id="genre">
+            <option>Cinematic drama</option><option>Science fiction</option><option>Fantasy adventure</option><option>Mystery</option><option>Coming-of-age</option><option>Documentary style</option>
+          </select>
+          <label for="mood">Visual mood</label>
+          <select id="mood">
+            <option>Dreamlike and emotional</option><option>Realistic and intimate</option><option>Epic and cosmic</option><option>Dark and mysterious</option><option>Warm and hopeful</option>
+          </select>
+          <button class="button primary full" id="saveBtn" type="button">Save story</button>
+        </aside>
+
+        <div class="main-card">
+          <div class="tabs" role="tablist" aria-label="Studio sections">
+            <button class="tab active" data-tab="character" role="tab" aria-selected="true">Characters</button>
+            <button class="tab" data-tab="scenes" role="tab" aria-selected="false">Scenes</button>
+            <button class="tab" data-tab="prompt" role="tab" aria-selected="false">Film prompt</button>
+          </div>
+
+          <section class="panel active" id="character">
+            <div class="panel-title"><div><h3>Character bible</h3><p>Keep the details consistent from scene to scene.</p></div><span class="pill">01 / CAST</span></div>
+            <label for="charName">Character name</label><input id="charName" placeholder="Name of your main character">
+            <div class="two-col">
+              <div><label for="charAge">Age / life stage</label><input id="charAge" placeholder="e.g. 12, a curious boy"></div>
+              <div><label for="charRole">Role</label><input id="charRole" placeholder="Protagonist"></div>
+            </div>
+            <label for="charLook">Appearance and signature details</label><textarea id="charLook" rows="3" placeholder="Hair, clothes, distinctive items, posture..."></textarea>
+            <label for="charPersonality">Personality, hopes, and fears</label><textarea id="charPersonality" rows="3" placeholder="What makes this character feel real?"></textarea>
+            <button class="button secondary" id="addCharacter" type="button">Add character to story</button>
+            <div class="items" id="characterList"><p class="empty">Your characters will appear here.</p></div>
+          </section>
+
+          <section class="panel" id="scenes">
+            <div class="panel-title"><div><h3>Scene planner</h3><p>Break the film into clear, visual moments.</p></div><span class="pill">02 / STORY</span></div>
+            <label for="sceneName">Scene title</label><input id="sceneName" placeholder="e.g. The night the stars went quiet">
+            <label for="scenePlace">Location and time</label><input id="scenePlace" placeholder="A quiet village, winter evening">
+            <label for="sceneAction">What happens?</label><textarea id="sceneAction" rows="4" placeholder="Describe the action, emotion, and important story beat..."></textarea>
+            <div class="two-col">
+              <div><label for="camera">Camera</label><select id="camera"><option>Wide cinematic shot</option><option>Slow close-up</option><option>Tracking shot</option><option>Over-the-shoulder</option><option>Aerial establishing shot</option></select></div>
+              <div><label for="light">Lighting</label><select id="light"><option>Soft natural light</option><option>Warm practical lights</option><option>Moonlight and cool shadows</option><option>Golden-hour glow</option><option>Volumetric cinematic light</option></select></div>
+            </div>
+            <button class="button secondary" id="addScene" type="button">Add scene</button>
+            <div class="items" id="sceneList"><p class="empty">Your scenes will appear here.</p></div>
+          </section>
+
+          <section class="panel" id="prompt">
+            <div class="panel-title"><div><h3>Production prompt</h3><p>Create a detailed brief to use with your chosen AI tools.</p></div><span class="pill">03 / CREATE</span></div>
+            <p class="hint">This studio organizes your ideas. It does not generate video by itself or connect to a paid AI service.</p>
+            <div class="prompt-box" id="promptOutput">Add a film title, story idea, character, and scene to build your production prompt.</div>
+            <div class="prompt-actions"><button class="button primary" id="makePrompt" type="button">Build prompt</button><button class="button secondary" id="copyPrompt" type="button">Copy prompt</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <footer><span class="brand-mark">∞</span><span>InfiniteCinemaAI</span><span class="footer-note">An independent open-source story-planning starter project.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
