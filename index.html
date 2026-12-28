@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="An open-source workspace for planning AI-assisted films, stories, characters, scenes, and production prompts.">
+  <meta name="theme-color" content="#101322">
+  <title>InfiniteCinemaAI — Your story, without limits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="mark">∞</span><span>Infinite<span class="accent">Cinema</span>AI</span></a>
+  <div class="top-actions"><span id="saveState" class="save-state">● Local workspace</span><button class="btn ghost" id="exportBtn">Export project</button><button class="btn ghost" id="importBtn">Import</button><input id="importFile" type="file" accept="application/json" hidden></div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div><p class="eyebrow">OPEN-SOURCE FILMMAKING WORKSPACE</p><h1>Build worlds.<br><span class="gradient">Tell stories that stay.</span></h1><p class="hero-copy">A structured workspace for developing stories, consistent characters, cinematic scenes, and production-ready AI prompts.</p></div>
+    <div class="hero-side"><div class="orbit">∞</div><div class="hero-note">YOUR STORY.<br>WITHOUT LIMITS.</div></div>
+  </section>
+
+  <section class="stats">
+    <div class="stat"><span class="stat-label">PROJECT COMPLETION</span><strong id="completion">0%</strong><div class="progress"><i id="progressBar"></i></div></div>
+    <div class="stat"><span class="stat-label">CHARACTERS</span><strong id="characterCount">0</strong></div>
+    <div class="stat"><span class="stat-label">SCENES</span><strong id="sceneCount">0</strong></div>
+    <div class="stat"><span class="stat-label">SHOT IDEAS</span><strong id="shotCount">0</strong></div>
+  </section>
+
+  <nav class="tabs" aria-label="Workspace sections">
+    <button class="tab active" data-tab="story">01 · Story</button>
+    <button class="tab" data-tab="characters">02 · Characters</button>
+    <button class="tab" data-tab="scenes">03 · Scenes & shots</button>
+    <button class="tab" data-tab="prompts">04 · Prompt studio</button>
+    <button class="tab" data-tab="production">05 · Production</button>
+    <button class="tab" data-tab="about">06 · About</button>
+  </nav>
+
+  <section class="panel active" id="panel-story">
+    <div class="section-head"><div><p class="eyebrow">THE FOUNDATION</p><h2>Story universe</h2><p>Define the film's central idea, tone, and creative direction.</p></div><span class="pill">STORY BIBLE</span></div>
+    <div class="form-grid">
+      <label class="field full">Film / universe title<input id="title" placeholder="e.g. Beyond the Last Horizon"></label>
+      <label class="field full">The big idea<textarea id="logline" rows="3" placeholder="A boy's life becomes the beginning of an endless journey..."></textarea></label>
+      <label class="field">Genre<select id="genre"><option>Cinematic drama</option><option>Science fiction</option><option>Fantasy</option><option>Adventure</option><option>Mystery</option><option>Documentary</option><option>Thriller</option><option>Coming-of-age</option></select></label>
+      <label class="field">Visual mood<select id="mood"><option>Dreamlike and emotional</option><option>Grounded and realistic</option><option>Dark and atmospheric</option><option>Warm and nostalgic</option><option>Epic and wondrous</option><option>Minimal and intimate</option></select></label>
+      <label class="field">Target format<select id="format"><option>Short film (1–5 min)</option><option>Micro-film (15–60 sec)</option><option>Short film (5–20 min)</option><option>Feature film</option><option>Series / episodes</option><option>Visual proof of concept</option></select></label>
+      <label class="field">Audience<input id="audience" placeholder="e.g. Young adults and sci-fi fans"></label>
+      <label class="field full">Themes & motifs<textarea id="themes" rows="2" placeholder="Memory, courage, identity, discovery..."></textarea></label>
+    </div>
+    <div class="actions"><button class="btn primary" id="saveStory">Save story</button><span class="hint">Your work is saved in this browser on this device.</span></div>
+  </section>
+
+  <section class="panel" id="panel-characters">
+    <div class="section-head"><div><p class="eyebrow">CAST DEVELOPMENT</p><h2>Character bible</h2><p>Keep character identity and visual details consistent across scenes.</p></div><button class="btn primary" id="addCharacter">＋ Add character</button></div>
+    <div id="characterList" class="card-grid empty-state">No characters yet. Add your first character to start the cast bible.</div>
+    <template id="characterTemplate"><article class="item-card"><div class="item-top"><div><span class="eyebrow item-role"></span><h3 class="item-name"></h3></div><button class="icon-btn delete" title="Delete character">×</button></div><p class="item-desc"></p><div class="tag-row"></div><button class="text-btn edit">Edit details →</button></article></template>
+  </section>
+
+  <section class="panel" id="panel-scenes">
+    <div class="section-head"><div><p class="eyebrow">VISUAL STORYTELLING</p><h2>Scenes & shot list</h2><p>Break the story into filmable moments with camera and lighting intent.</p></div><button class="btn primary" id="addScene">＋ Add scene</button></div>
+    <div id="sceneList" class="scene-list empty-state">No scenes yet. Add a scene to build your storyboard.</div>
+  </section>
+
+  <section class="panel" id="panel-prompts">
+    <div class="section-head"><div><p class="eyebrow">AI-ASSISTED WORKFLOW</p><h2>Prompt studio</h2><p>Compile your story bible into a reusable creative brief. This tool builds text prompts; it does not generate video by itself.</p></div><span class="pill">PROMPT BUILDER</span></div>
+    <div class="form-grid">
+      <label class="field">Shot type<select id="shotType"><option>Wide establishing shot</option><option>Medium character shot</option><option>Close-up portrait</option><option>Over-the-shoulder shot</option><option>Tracking shot</option><option>Low-angle hero shot</option><option>Macro detail shot</option></select></label>
+      <label class="field">Camera movement<select id="cameraMove"><option>Slow cinematic push-in</option><option>Static locked-off frame</option><option>Gentle tracking movement</option><option>Slow pan</option><option>Handheld natural movement</option><option>Crane / aerial movement</option></select></label>
+      <label class="field">Lighting<select id="lighting"><option>Soft natural window light</option><option>Golden-hour backlight</option><option>Cool moonlight</option><option>Warm practical lights</option><option>Overcast diffused light</option><option>High-contrast chiaroscuro</option></select></label>
+      <label class="field">Aspect ratio<select id="ratio"><option>16:9 cinematic</option><option>9:16 vertical</option><option>2.39:1 widescreen</option><option>1:1 square</option></select></label>
+      <label class="field full">Specific action / moment<textarea id="moment" rows="3" placeholder="Describe exactly what happens in this shot..."></textarea></label>
+      <label class="field full">Extra visual constraints<textarea id="constraints" rows="2" placeholder="e.g. Maintain the same jacket, hairstyle, age, and facial features. No text or logos."></textarea></label>
+    </div>
+    <div class="actions"><button class="btn primary" id="buildPrompt">Build production prompt</button><button class="btn ghost" id="copyPrompt">Copy prompt</button></div>
+    <pre id="promptOutput" class="output">Your generated creative brief will appear here.</pre>
+  </section>
+
+  <section class="panel" id="panel-production">
+    <div class="section-head"><div><p class="eyebrow">PROJECT READINESS</p><h2>Production checklist</h2><p>Track real project work. Checklist progress is stored locally.</p></div><span class="pill">WORKFLOW</span></div>
+    <div class="checklist" id="checklist"></div>
+    <div class="actions"><button class="btn ghost" id="resetChecks">Reset checklist</button><span class="hint">Only completed tasks count toward the local progress indicator.</span></div>
+  </section>
+
+  <section class="panel" id="panel-about">
+    <div class="section-head"><div><p class="eyebrow">THE PROJECT</p><h2>About InfiniteCinemaAI</h2><p>A transparent early-stage open-source project.</p></div><span class="pill">COMMUNITY BUILT</span></div>
+    <div class="about-grid">
+      <article class="info-card"><h3>What it is</h3><p>InfiniteCinemaAI is a browser-based planning workspace for AI-assisted cinematic storytelling. It helps creators organize a story universe, character references, scenes, shot ideas, and reusable prompts.</p></article>
+      <article class="info-card"><h3>What it is not</h3><p>This version does not generate images, audio, or video and does not connect to an AI model. It does not send project data to a server. All workspace data stays in this browser unless the user exports it.</p></article>
+      <article class="info-card"><h3>Current capabilities</h3><ul><li>Story bible and creative brief</li><li>Character and scene planning</li><li>Prompt compilation and copying</li><li>Local autosave and JSON backup</li><li>Production checklist</li></ul></article>
+      <article class="info-card"><h3>Roadmap</h3><ul><li>Accessible editing and validation</li><li>Automated tests and issue templates</li><li>Optional secure backend integration</li><li>AI provider adapters with server-side secrets</li><li>Community documentation and translations</li></ul></article>
+    </div>
+    <p class="notice"><strong>Privacy & API safety:</strong> Never put private API keys in public browser JavaScript or commit them to GitHub. A real AI integration needs a secure backend or trusted serverless function.</p>
+    <p class="hint">Version 0.2.0 · Prototype · MIT License · No usage or community metrics are claimed.</p>
+  </section>
+  <footer><span>∞ InfiniteCinemaAI</span><span>Open-source storytelling workspace · v0.2.0</span></footer>
+</main>
+
+<dialog id="editor">
+  <form method="dialog" id="editorForm">
+    <div class="dialog-head"><div><p class="eyebrow" id="editorEyebrow">EDIT ITEM</p><h2 id="editorTitle">New item</h2></div><button class="icon-btn" value="cancel" aria-label="Close">×</button></div>
+    <div id="editorFields" class="form-grid"></div>
+    <div class="actions"><button class="btn ghost" value="cancel">Cancel</button><button class="btn primary" id="saveItem" value="save">Save item</button></div>
+  </form>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
